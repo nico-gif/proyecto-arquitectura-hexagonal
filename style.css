@@ -1,0 +1,227 @@
+/* ==========================================================================
+   VARIABLES CSS (CUSTOM PROPERTIES)
+   Definición de la paleta de colores central para fácil mantenimiento.
+========================================================================== */
+:root {
+    /* Paleta Principal de Ciberseguridad/Neón */
+    --color-bg-dark: #1a1a2e;       /* Azul Navy Oscuro (Fondo Principal) */
+    --color-bg-card: #2b2d3e;       /* Gris Azulado Oscuro (Contenedores) */
+    --color-text-light: #f1f1f1;    /* Blanco Claro */
+    --color-text-subtle: #aaa;      /* Gris para notas pequeñas */
+    --color-accent-neon: #00ff88;   /* Verde Neón (Título, Éxito) */
+    --color-accent-dark: #1a1a2e;   /* Color de fondo para texto contrastante */
+
+    /* Colores de Alerta y Riesgo */
+    --color-alert-error: #ff4d4d;   /* Rojo Vivo (Crítico) */
+    --color-alert-success: #33cc33; /* Verde Brillante (Limpio) */
+    --color-bg-error: #3b0f0f;      /* Fondo Oscuro Rojo */
+    --color-bg-success: #1a3b1a;    /* Fondo Oscuro Verde */
+    --color-hash: #ff9900;          /* Naranja/Ámbar (Hashes) */
+    --color-separator: #4d4f64;     /* Líneas de separación */
+    --color-input-bg: #3a3b50;      /* Fondo de inputs/código */
+    
+    /* Variables de Espaciado/Shadows */
+    --shadow-neon: 0 0 20px rgba(0, 255, 136, 0.15);
+    --shadow-box: 0 0 8px rgba(0, 0, 0, 0.4);
+    --spacing-default: 20px;
+}
+
+
+/* ==========================================================================
+   BASE / RESET MÍNIMO Y TIPOGRAFÍA
+   Estilos aplicados a elementos base.
+========================================================================== */
+* {
+    /* Box-sizing para incluir padding y border en el ancho/alto (Esencial) */
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    margin: 0;
+    padding: var(--spacing-default); /* Usa la variable de espaciado */
+    line-height: 1.6; /* Mejora la legibilidad */
+}
+
+/* Reset básico de márgenes */
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+h1 {
+    color: var(--color-accent-neon);
+    border-bottom: 2px solid var(--color-input-bg);
+    padding-bottom: 15px;
+    margin-bottom: var(--spacing-default); /* Agregado margen inferior */
+    font-weight: 300;
+}
+
+h3 {
+    margin-bottom: 10px;
+    color: var(--color-text-light); /* Asegura que los subtítulos sean visibles */
+}
+
+strong {
+    font-weight: bold;
+    color: var(--color-text-light);
+}
+
+.separator {
+    border: none; /* Mejor resetear a none y usar border-top */
+    border-top: 1px solid var(--color-separator);
+    margin: 15px 0; /* Espaciado consistente */
+}
+
+.footer-note {
+    margin-top: 30px;
+    font-size: 0.85em; /* Ligeramente más grande */
+    color: var(--color-separator); 
+}
+
+
+/* ==========================================================================
+   LAYOUT Y CONTENEDORES
+========================================================================== */
+.container {
+    max-width: 700px;
+    margin: 50px auto;
+    background: var(--color-bg-card);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-neon); /* Uso de la variable de sombra */
+}
+
+.result-box {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 6px;
+    box-shadow: var(--shadow-box); /* Uso de la variable de sombra */
+}
+
+
+/* ==========================================================================
+   FORMULARIOS
+========================================================================== */
+/* Agrupación de selectores de input para foco */
+input[type="text"], input[type="submit"] {
+    outline: none; /* Se mueve la propiedad outline aquí para aplicar a ambos */
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    /* Simplificado el margen */
+    margin-bottom: var(--spacing-default); 
+    display: inline-block;
+    border: 1px solid var(--color-separator);
+    border-radius: 4px;
+    background-color: var(--color-input-bg);
+    color: var(--color-text-light);
+    transition: border-color 0.3s, box-shadow 0.3s; /* Transición de sombra para focus */
+}
+
+/* 💡 Mejora de accesibilidad: Efecto de foco para input */
+input[type="text"]:focus {
+    border-color: var(--color-accent-neon);
+    box-shadow: 0 0 5px var(--color-accent-neon); 
+}
+
+/* 🟢 Botón Principal (Accent) */
+input[type="submit"] {
+    background-color: var(--color-accent-neon);
+    color: var(--color-accent-dark);
+    padding: 14px 20px;
+    margin-top: 15px; /* Espacio consistente */
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+input[type="submit"]:hover:not(:disabled) { /* Mejorar el hover para que no aplique a disabled */
+    background-color: #00e676; 
+}
+
+/* Estilo para botón deshabilitado */
+input[type="submit"]:disabled {
+    opacity: 0.4; /* Opacidad más baja para dar un feedback visual más claro */
+    cursor: not-allowed;
+}
+
+
+/* ==========================================================================
+   RESULTADOS CTI (Alertas y Componentes)
+========================================================================== */
+
+/* Bloque General de Alerta y Mensajes de Validación */
+.alert {
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: var(--spacing-default);
+}
+
+.alert.error-alert {
+    background-color: var(--color-bg-error);
+    border: 1px solid var(--color-alert-error);
+    color: var(--color-text-light);
+}
+
+/* Estilos de Contenedor de Match */
+.match {
+    background-color: var(--color-bg-error);
+    border: 2px solid var(--color-alert-error);
+}
+
+.no-match {
+    background-color: var(--color-bg-success);
+    border: 2px solid var(--color-alert-success);
+}
+
+/* Encabezados de Resultado */
+.match-heading {
+    font-size: 1.15em; /* Ligeramente más grande para énfasis */
+    color: var(--color-alert-error);
+    margin-bottom: 10px;
+}
+
+.no-match-heading {
+    font-size: 1.15em;
+    color: var(--color-alert-success);
+    margin-bottom: 10px;
+}
+
+.recommendation-heading {
+    font-weight: bold;
+    color: var(--color-accent-neon);
+    margin-top: 15px; /* Espacio sobre la recomendación */
+}
+
+/* Componente Tag de Severidad */
+.severity-tag {
+    background-color: var(--color-alert-error);
+    color: var(--color-text-light);
+    padding: 4px 10px; /* Padding ligeramente ajustado */
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.9em;
+    display: inline-block; /* Para que la caja se ajuste al contenido */
+}
+
+/* Componente Hash Code */
+.hash-code {
+    background-color: var(--color-input-bg);
+    padding: 2px 4px;
+    border-radius: 3px;
+    color: var(--color-hash);
+    font-family: monospace; /* Uso de fuente monoespacio para código */
+}
+
+.anon-note {
+    font-size: 0.85em;
+    color: var(--color-text-subtle);
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>RutCheck Pro - Consulta CTI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> 
+</head>
+<body>
+    <main class="container"> <h1>RutCheck Pro - Módulo de Consulta MVP</h1>
+        <p>Valide un correo electrónico o RUT para verificar su exposición en filtraciones (Simulación de Búsqueda de Hash).</p>
+        
+        {% if error_message %}
+            <div class="alert error-alert" role="alert" aria-live="assertive">
+                ⚠️ **ERROR DE VALIDACIÓN:** {{ error_message }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            <label for="input_data">Dato a Consultar (Email o RUT):</label>
+            <input 
+                type="text" 
+                id="input_data" 
+                name="input_data" 
+                placeholder="Ej: usuario@empresa.cl o 12.345.678-K" 
+                required
+                minlength="5" aria-describedby="input_description"
+                >
+                
+            <p id="input_description" class="anon-note" style="margin-top: -15px; margin-bottom: 10px;">
+                La entrada se anonimizará (SHA-256) antes de la consulta CTI.
+            </p>
+                
+            <input type="submit" value="Verificar Exposición" id="submit_button" disabled aria-busy="false">
+        </form>
+
+        {% if result %}
+            <div class="result-box {% if result.match %}match{% else %}no-match{% endif %}" role="region" aria-live="polite">
+                
+                <h3>Resultado de la Consulta CTI</h3>
+                
+                {% if result.match %}
+                    <p class="match-heading" role="alert">🚨 **¡ALERTA DE EXPOSICIÓN CRÍTICA!**</p>
+                    
+                    <p>
+                        <strong>Severidad CTI:</strong> 
+                        <span class="severity-tag">
+                            {{ result.severity }}
+                        </span>
+                    </p>
+                    
+                    <p><strong>Fuente del Leak:</strong> {{ result.source }}</p>
+                    <p><strong>Fecha Detectada:</strong> {{ result.date }}</p>
+                    
+                    <hr class="separator">
+                    
+                    <p>
+                        <strong>Dato Consultado (Hash):</strong> <code class="hash-code">{{ result.hash_input }}</code> 
+                        <span class="anon-note">(Prueba de Anonimización SHA-256)</span>
+                    </p>
+                    
+                    <p class="recommendation-heading">✅ Recomendación Proactiva:</p>
+                    <p>{{ result.recommendation }}</p>
+
+                {% else %}
+                    <p class="no-match-heading">✅ **BUENAS NOTICIAS:** No se detectaron coincidencias conocidas.</p>
+                    
+                    <p>
+                        <strong>Dato Consultado (Hash):</strong> <code class="hash-code">{{ result.hash_input }}</code> 
+                        <span class="anon-note">(Prueba de Anonimización SHA-256)</span>
+                    </p>
+                    
+                    <hr class="separator">
+                    
+                    <p class="recommendation-heading">✅ Recomendación:</p>
+                    <p>{{ result.recommendation }}</p>
+                
+                {% endif %}
+
+            </div>
+        {% endif %}
+
+        <p class="footer-note">*Este MVP demuestra la transformación de datos de entrada a su hash seguro y la clasificación CTI. (Fase 3: Módulo de Consulta).</p>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputField = document.getElementById('input_data');
+            const submitButton = document.getElementById('submit_button');
+
+            // Función de validación
+            const validateForm = () => {
+                // El botón se habilita si el valor tiene al menos 5 caracteres (lo mismo que minlength)
+                submitButton.disabled = inputField.value.trim().length < 5;
+            };
+
+            // 1. Ejecutar la validación al cargar (en caso de que el navegador autocomplete)
+            validateForm();
+
+            // 2. Escuchar el evento 'input' para una validación en tiempo real más suave
+            inputField.addEventListener('input', validateForm);
+        });
+    </script>
+</body>
+</html>
